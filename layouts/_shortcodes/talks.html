@@ -1,0 +1,13 @@
+{{- /* Talk topic cards from data/speaking.yaml. Usage: {{< talks >}} */ -}}
+<div class="pgrid pgrid--talks">
+  {{- range hugo.Data.speaking.topics }}
+  <div class="pcard pcard--talk tint-{{ .color | default "paper" }}">
+    <div class="pcard-top">
+      <span class="pcard-emoji" aria-hidden="true">{{ .emoji }}</span>
+    </div>
+    <h3 class="pcard-name">{{ .title }}</h3>
+    <p class="pcard-blurb">{{ .blurb }}</p>
+    <p class="pcard-for"><strong>Great for:</strong> {{ .for }}</p>
+  </div>
+  {{- end }}
+</div>

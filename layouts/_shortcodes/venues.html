@@ -1,0 +1,10 @@
+{{- /* Where Shivam has spoken and taught, plus talk formats. Usage: {{< venues >}} */ -}}
+{{- $sp := hugo.Data.speaking }}
+<div class="venues">
+  {{- range $sp.venues }}
+  <div class="venue"><strong>{{ .name }}</strong><span>{{ .role }}</span></div>
+  {{- end }}
+</div>
+<p class="formats"><strong>Formats:</strong>
+  {{- range $i, $f := $sp.formats }}{{ if $i }} ·{{ end }} {{ $f }}{{ end }}
+</p>

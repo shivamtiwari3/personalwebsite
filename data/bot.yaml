@@ -1,12 +1,12 @@
-# ShivamBot: the tiny, 100% scripted "agent" on the homepage.
-# Each intent is a chip the visitor can tap. Typed questions are matched on keywords.
+# ShivamBot: the tiny, 100% scripted chatbot on the homepage.
+# Each intent is a question the visitor can tap. Typed questions are matched on keywords.
 # Answers are plain text. Each link has a label and a url.
 greeting: >-
-  Hi! I'm ShivamBot, a deliberately tiny agent. I'm 100% hardcoded, so my
-  hallucination rate is a clean 0%. Pick a question below, or type one.
+  Hi! I'm ShivamBot, a deliberately tiny chatbot. I only say what Shivam wrote for me,
+  so I never make things up. Tap a question below, or type your own.
 fallback: >-
-  That's outside my eval set 😅 I'm a tiny scripted agent and I only know a few
-  things. A good agent knows when to hand off, so I'm escalating you to the real Shivam.
+  I don't know that one yet 😅 I'm a small bot and I only know a few things. When a bot
+  gets stuck, the right move is to pass you to a human, so here's the real Shivam.
 fallback_links:
   - label: Message Shivam on LinkedIn
     url: https://www.linkedin.com/in/shivamtiwariin/
@@ -15,17 +15,17 @@ intents:
     chip: So what do you actually do?
     keywords: [do, job, work, role, title, day, actually, who]
     answer: >-
-      I lead Product & AI at The Good Bug, a consumer health company. In plain words: I take
-      AI agents from a cool demo to something hundreds of thousands of real people use. That
-      means model choice, evals, cost per resolution, and deciding where the AI hands over to a human.
+      I lead Product & AI at The Good Bug, a health company. In plain words: I turn AI ideas
+      into products that hundreds of thousands of people actually use, and I make sure they're
+      helpful, safe and worth what they cost.
 
   - id: shipped
-    chip: Coolest thing you've shipped?
-    keywords: [coolest, shipped, best, proud, bugzy, goodsy, built, launch]
+    chip: Coolest thing you've built?
+    keywords: [coolest, shipped, best, proud, bugzy, goodsy, built, build, launch]
     answer: >-
-      Probably Bugzy, a gut-health coach that lives on WhatsApp: 200K+ users in 6 months.
-      The hard part was memory on a channel with no sessions. Its sibling Goodsy resolves
-      65% of 24,000 monthly support tickets without a human.
+      Probably Bugzy, a health coach that lives in WhatsApp. 200K+ people used it in its first
+      6 months. The tricky part was teaching it to remember past chats. Its sibling Goodsy
+      answers 65% of customer questions on its own.
     links:
       - label: See the projects
         url: /projects/
@@ -34,56 +34,54 @@ intents:
     chip: What are you building right now?
     keywords: [building, now, current, currently, side, weekend, github, project, projects, tinkering]
     answer: >-
-      Lots of small tools. keyway lets you bring your own model to Claude Desktop. stopbias
-      measures how fast voice agents stop talking when you interrupt them. Expand maps what UAE
-      neighbourhoods are missing. And CallHome is an AI that calls elderly parents in Hindi every day.
+      Lots of small things on weekends: a tool that lets you use any AI inside the Claude app,
+      a test of how fast AI phone assistants stop talking when you interrupt them, maps of what
+      UAE neighbourhoods are missing, and CallHome, an AI that calls elderly parents in Hindi every day.
     links:
-      - label: Browse my GitHub
+      - label: See them on GitHub
         url: https://github.com/shivamtiwari3
 
   - id: hottake
     chip: Give me a hot take on AI
-    keywords: [hot, take, opinion, think, believe, agents, ai, llm, evals, eval, model]
+    keywords: [hot, take, opinion, think, believe, ai, future, chatgpt, fail, failing]
     answer: >-
-      The model is rarely the problem. Most agent projects die in the gap between the demo and
-      production: no evals, no escalation path, no idea what a resolution costs. Also, the team
-      most threatened by your agent makes the best eval authors.
+      The AI itself is rarely the problem. Most AI projects fail somewhere between the demo and
+      the real launch, because nobody tested them properly or planned when a human should step in.
+      Also: the people most worried about AI often make its best judges.
     links:
-      - label: Read the full take
+      - label: Read the full story
         url: /posts/agent-demo-to-production/
 
   - id: startup
     chip: Wait, you started a company?
-    keywords: [startup, company, founder, founded, apli, acquired, exit, sold]
+    keywords: [startup, company, founder, founded, apli, acquired, exit, sold, business]
     answer: >-
-      Yep. Apli.ai, right after engineering college in 2019. NLP job matching that grew to
-      1,200+ institutions, 6.5L+ candidates and 400+ companies in 18 months. Then Edulab acquired it.
+      Yep. Apli.ai, right after engineering college in 2019. It matched students with jobs and
+      grew to 1,200+ institutions and 6.5L+ candidates in 18 months. Then Edulab bought it.
 
   - id: speak
     chip: Can you speak at my event?
-    keywords: [speak, speaker, talk, event, teach, teaching, workshop, lecture, google, iit]
+    keywords: [speak, speaker, speaking, talk, event, conference, teach, teaching, workshop, lecture, keynote, panel, invite]
     answer: >-
-      Happily. I'm Lead Instructor at Google for Startups, visiting faculty at IIT Bombay, and
-      I've spoken at 20+ events on GenAI and product. Send me the date and who'll be in the room.
+      I'd love to. I've given 20+ talks, and I teach at Google for Startups and IIT Bombay.
+      Tell me a little about your event and I'll get back to you.
     links:
-      - label: Speaking & teaching
-        url: /research/
-      - label: Ask on LinkedIn
-        url: https://www.linkedin.com/in/shivamtiwariin/
+      - label: Invite Shivam to speak
+        url: /speaking/#invite
 
   - id: surprise
     chip: Tell me something surprising
     keywords: [surprising, fun, fact, random, secret, weird]
     answer: >-
-      I studied mechanical engineering, and now I get PRs merged into Ollama, LangChain and Deno.
-      Also, this chatbot is the only agent I've ever built with a perfect faithfulness score.
-      Mostly because it can't say anything I didn't write.
+      I studied mechanical engineering, and now my code is part of AI tools that developers use
+      all over the world. Also, I'm the only chatbot Shivam has built that has never made
+      anything up. Mostly because I can't.
 
   - id: human
     chip: Can I talk to the real Shivam?
     keywords: [human, real, contact, email, reach, hire, connect, linkedin, hi, hello, hey]
     answer: >-
-      Escalating to a human 🙋 Good call, honestly: knowing when to hand off is the whole game.
+      Passing you to a human 🙋 Good call, honestly: knowing when to hand over is half the job.
       LinkedIn is fastest. Email works too.
     links:
       - label: LinkedIn

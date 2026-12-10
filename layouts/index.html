@@ -19,20 +19,20 @@
   <div class="hero-copy">
     <p class="hello-chip"><span class="wave" aria-hidden="true">👋</span> Hey, I'm Shivam</p>
     <h1 class="hero-title">
-      I build AI agents that survive contact with <span class="marker">real&nbsp;users.</span>
+      I build AI that <span class="marker">real&nbsp;people</span> actually&nbsp;use.
     </h1>
     <p class="hero-scribble" aria-hidden="true">200K+ of them, so far ↗</p>
     <p class="hero-sub">
-      Head of Product &amp; AI at The Good Bug. Sold my first startup. Teach founders at Google for Startups.
-      Abu Dhabi based, weekend tinkerer.
+      I lead Product &amp; AI at The Good Bug, a health company. Before that, I started a company and sold it.
+      I also teach founders at Google for Startups. Based in Abu Dhabi.
     </p>
     <p class="hero-rotator" aria-live="polite">
       Right now I'm
-      <span class="rotator" data-words='["shipping agents to 200K+ people","teaching founders at Google for Startups","sending PRs to Ollama & LangChain","measuring how fast voice agents shut up","writing about evals (yes, again)"]'>shipping agents to 200K+ people</span><span class="caret" aria-hidden="true"></span>
+      <span class="rotator" data-words='["building an AI health coach for 200K+ people","teaching founders at Google for Startups","speaking about AI that actually works","building small AI tools on weekends","writing about what makes AI products work"]'>building an AI health coach for 200K+ people</span><span class="caret" aria-hidden="true"></span>
     </p>
     <div class="hero-actions">
-      <a class="btn btn-pop" href="#ask">Ask my tiny agent <span aria-hidden="true">↓</span></a>
-      <a class="btn btn-plain" href="{{ $linkedin }}" target="_blank" rel="noopener">Say hi on LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-pop" href="#ask">Try my mini chatbot <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-plain" href="{{ "speaking/#invite" | relURL }}">Invite me to speak <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -40,13 +40,13 @@
     <div class="portrait-wrap">
       <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
         <defs><path id="ring-path" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" /></defs>
-        <text><textPath href="#ring-path" textLength="548" lengthAdjust="spacing">AI AGENTS ✺ EVALS ✺ FOUNDER ✺ TEACHER ✺ WEEKEND TINKERER ✺</textPath></text>
+        <text><textPath href="#ring-path" textLength="548" lengthAdjust="spacing">BUILDER ✺ FOUNDER ✺ TEACHER ✺ SPEAKER ✺ WEEKEND TINKERER ✺</textPath></text>
       </svg>
       <button class="portrait" type="button" id="polaroid" aria-label="Poke Shivam's photo">
         <img src="{{ $url }}" alt="Shivam Tiwari smiling" width="300" height="300" draggable="false" />
       </button>
     </div>
-    <p class="portrait-caption" aria-live="polite"><span aria-hidden="true">↖</span> <span id="polaroid-caption">me, probably talking about evals</span></p>
+    <p class="portrait-caption" aria-live="polite"><span aria-hidden="true">↖</span> <span id="polaroid-caption">me, probably talking about AI again</span></p>
     <span class="sticker sticker--a tint-mint" data-drag>🚀 200K+ users</span>
     <span class="sticker sticker--b tint-lilac" data-drag>🏆 startup acquired</span>
     <span class="sticker sticker--c tint-butter" data-drag>🎓 Google instructor</span>
@@ -59,7 +59,7 @@
 <div class="marquee-wrap" aria-hidden="true"><div class="marquee">
   <div class="marquee-track">
     {{- range seq 2 }}
-    <span>Agentic AI</span><i>✺</i><span>Evals</span><i>✺</i><span>RAG &amp; memory</span><i>✺</i><span>Voice agents</span><i>✺</i><span>WhatsApp bots</span><i>✺</i><span>MCP servers</span><i>✺</i><span>Open source</span><i>✺</i><span>Teaching founders</span><i>✺</i><span>0 → 1</span><i>✺</i>
+    <span>AI people actually use</span><i>✺</i><span>Health tech</span><i>✺</i><span>WhatsApp chatbots</span><i>✺</i><span>Voice assistants</span><i>✺</i><span>Startups</span><i>✺</i><span>Teaching</span><i>✺</i><span>Speaking</span><i>✺</i><span>Weekend projects</span><i>✺</i>
     {{- end }}
   </div>
 </div></div>
@@ -67,14 +67,14 @@
 {{/* ================= ASK MY TINY AGENT ================= */}}
 <section class="ask reveal" id="ask">
   <div class="ask-intro">
-    <span class="kicker">01 · Interactive</span>
-    <h2>Ask my <span class="squiggle">tiny</span> agent</h2>
+    <span class="kicker">01 · Try it</span>
+    <h2>Ask my <span class="squiggle">tiny</span> chatbot</h2>
     <p>
-      I spend my days making AI agents reliable. So here's one I built for this site. It's scripted,
-      it's small, and it knows exactly when to hand you over to a human.
+      I build AI assistants for a living, so I made a small one for this site. It only knows what I've
+      written for it, so it never makes things up. And when it's stuck, it sends you to the real me.
     </p>
-    {{- $n := len site.Data.bot.intents }}
-    <p class="ask-note">Evals: {{ $n }} / {{ $n }} passing. Hallucinations: 0. Ambition: modest.</p>
+    {{- $n := len hugo.Data.bot.intents }}
+    <p class="ask-note">Knows {{ $n }} things. Makes up 0. Very humble.</p>
   </div>
   <div class="chat" id="chat">
     <div class="chat-bar">
@@ -90,14 +90,14 @@
       <button type="submit" aria-label="Send">↑</button>
     </form>
   </div>
-  <script type="application/json" id="bot-data">{{ site.Data.bot | jsonify | safeJS }}</script>
+  <script type="application/json" id="bot-data">{{ hugo.Data.bot | jsonify | safeJS }}</script>
 </section>
 
 {{/* ================= BENTO TOUR ================= */}}
 <section class="block reveal">
   <div class="block-head">
     <div>
-      <span class="kicker">02 · The 30-second tour</span>
+      <span class="kicker">02 · The quick tour</span>
       <h2>The short version</h2>
     </div>
     <a class="more" href="{{ $linkedin }}" target="_blank" rel="noopener">The long version lives on LinkedIn ↗</a>
@@ -105,66 +105,105 @@
 
   <div class="bento">
     <a class="tile tile--users tint-mint" href="{{ "projects/" | relURL }}">
-      <span class="tile-label">Shipped to real humans</span>
+      <span class="tile-label">Built for real people</span>
       <p class="tile-big">200K+</p>
-      <p>people chat with <strong>Bugzy</strong>, the WhatsApp gut-health coach I built. Its sibling <strong>Goodsy</strong> resolves 65% of 24K monthly support tickets with no human.</p>
-      <span class="tile-go">See what I've shipped →</span>
+      <p>people have used <strong>Bugzy</strong>, the WhatsApp health coach my team built. Its sibling <strong>Goodsy</strong> answers 65% of customer questions on its own.</p>
+      <span class="tile-go">See what I've built →</span>
     </a>
 
     <div class="tile tile--career tint-butter">
-      <span class="tile-label">Career speedrun</span>
+      <span class="tile-label">My story so far</span>
       {{- partial "speedrun.html" (dict "compact" false) }}
-      <a class="tile-go" href="{{ "experience/" | relURL }}">Speedrun with notes →</a>
+      <a class="tile-go" href="{{ "experience/" | relURL }}">The story, with notes →</a>
     </div>
 
     <div class="tile tile--exit tint-lilac">
       <span class="tile-label">Founder mode</span>
       <p class="tile-mid">Started a company out of college. <em>Sold it.</em></p>
-      <p>Apli.ai: 1,200+ institutions and 6.5L+ candidates, then acquired by Edulab.</p>
+      <p>Apli.ai matched students with jobs. 1,200+ institutions and 6.5L+ candidates used it, then Edulab bought it.</p>
     </div>
 
     <div class="tile tile--clock tint-sky">
       <span class="tile-label">Local time</span>
       <p class="tile-mid">It's <span id="ad-time">—</span> in Abu&nbsp;Dhabi</p>
-      <p id="ad-status">Probably shipping something.</p>
+      <p id="ad-status">Probably building something.</p>
     </div>
 
-    <a class="tile tile--teach tint-peach" href="{{ "research/" | relURL }}">
+    <a class="tile tile--teach tint-peach" href="{{ "speaking/" | relURL }}">
       <span class="tile-label">Teacher mode</span>
       <p class="tile-mid">Lead Instructor, Google for Startups</p>
-      <p>Plus visiting faculty at IIT Bombay, Masters' Union, Mesa School of Business, and 20+ talks.</p>
+      <p>Plus visiting faculty at IIT Bombay, guest lectures at Masters' Union and Mesa School of Business, and 20+ talks.</p>
       <span class="tile-go">Speaking &amp; teaching →</span>
     </a>
 
-    <a class="tile tile--oss tint-paper" href="{{ "research/#open-source" | relURL }}">
-      <span class="tile-label">Open source</span>
-      <p class="tile-mid">Merged PRs in repos with <strong>500K+ ⭐</strong> between them</p>
+    <a class="tile tile--oss tint-paper" href="{{ "speaking/#open-source" | relURL }}">
+      <span class="tile-label">Free &amp; open-source code</span>
+      <p class="tile-mid">My code is part of popular free AI tools, with <strong>500K+ ⭐</strong> on GitHub between them</p>
       <div class="logo-chips">
         <span>Ollama</span><span>LangChain</span><span>Deno</span><span>Ruff</span><span>Vercel AI SDK</span><span>Backstage</span><span>Biome</span><span>Jaeger</span><span>SWE-agent</span><span>Delta Lake</span>
       </div>
     </a>
 
     <div class="tile tile--gh tint-ink">
-      <span class="tile-label">Fresh off GitHub <span class="live-dot" aria-hidden="true"></span></span>
+      <span class="tile-label">Latest on GitHub <span class="live-dot" aria-hidden="true"></span></span>
       <ul class="gh-list" id="gh-list">
-        <li class="gh-fallback">Weekend experiments, mostly agents and AI tooling.</li>
+        <li class="gh-fallback">Small AI experiments I'm tinkering with right now.</li>
       </ul>
       <a class="tile-go" href="{{ $github }}" target="_blank" rel="noopener">github.com/shivamtiwari3 ↗</a>
     </div>
   </div>
 </section>
 
+{{/* ================= INVITE ME TO SPEAK ================= */}}
+{{- $sp := hugo.Data.speaking }}
+<section class="speak reveal">
+  <div class="speak-copy">
+    <span class="kicker">03 · On stage</span>
+    <h2>Invite me to speak</h2>
+    <p>
+      I give talks and workshops about building AI that people actually use, starting a company, and
+      getting teams excited about AI instead of scared of it. No jargon, lots of real stories.
+    </p>
+    <ul class="topic-chips">
+      {{- range first 4 $sp.topics }}
+      <li><span aria-hidden="true">{{ .emoji }}</span> {{ .title }}</li>
+      {{- end }}
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-pop" href="{{ "speaking/#invite" | relURL }}">Invite me to speak <span aria-hidden="true">→</span></a>
+      <a class="btn btn-plain" href="{{ "speaking/" | relURL }}">See talks &amp; past events</a>
+    </div>
+  </div>
+  <a class="ticket" href="{{ "speaking/#invite" | relURL }}" aria-label="Invite Shivam to speak at your event">
+    <div class="ticket-main">
+      <span class="ticket-kicker">Admit one · Live on stage</span>
+      <p class="ticket-name">Shivam Tiwari</p>
+      <p class="ticket-talk">“AI that real people actually use”</p>
+      <dl class="ticket-meta">
+        <div><dt>Venue</dt><dd>Your event</dd></div>
+        <div><dt>Date</dt><dd>You pick</dd></div>
+        <div><dt>Audience</dt><dd>Founders, teams, students</dd></div>
+      </dl>
+    </div>
+    <div class="ticket-stub" aria-hidden="true">
+      <span>20+</span>
+      <small>talks given</small>
+      <em>book →</em>
+    </div>
+  </a>
+</section>
+
 {{/* ================= WEEKEND LAB ================= */}}
 <section class="block reveal">
   <div class="block-head">
     <div>
-      <span class="kicker">03 · The weekend lab</span>
+      <span class="kicker">04 · The weekend lab</span>
       <h2>Things I build for fun</h2>
     </div>
     <a class="more" href="{{ "projects/" | relURL }}">All projects →</a>
   </div>
   <div class="pgrid pgrid--lab">
-    {{- range first 6 site.Data.projects.lab }}
+    {{- range first 6 hugo.Data.projects.lab }}
     {{- partial "project-card.html" (dict "p" . "variant" "lab") }}
     {{- end }}
   </div>
@@ -174,15 +213,15 @@
 <section class="block reveal">
   <div class="block-head">
     <div>
-      <span class="kicker">04 · Strong opinions, loosely held</span>
-      <h2>Things I believe about AI products</h2>
+      <span class="kicker">05 · Strong opinions, loosely held</span>
+      <h2>What I believe about AI</h2>
     </div>
   </div>
   <div class="beliefs">
-    <div class="belief tint-butter"><span class="belief-n">#1</span><p>Evals are infrastructure, not a chore.</p><span class="belief-sub">If you weren't running them before the model swap, you're guessing.</span></div>
-    <div class="belief tint-mint"><span class="belief-n">#2</span><p>Model choice is a margin decision.</p><span class="belief-sub">Cost per resolution sits in the same spreadsheet as latency.</span></div>
-    <div class="belief tint-peach"><span class="belief-n">#3</span><p>Design where the AI stops first.</p><span class="belief-sub">Before launch. Not after the first angry customer.</span></div>
-    <div class="belief tint-lilac"><span class="belief-n">#4</span><p>Domain experts should own quality.</p><span class="belief-sub">The team most threatened by your agent makes the best eval authors.</span></div>
+    <div class="belief tint-butter"><span class="belief-n">#1</span><p>Test it before you trust it.</p><span class="belief-sub">Check the AI's answers properly before every change, not after a customer complains.</span></div>
+    <div class="belief tint-mint"><span class="belief-n">#2</span><p>Cheaper can be smarter.</p><span class="belief-sub">If a smaller AI does the job just as well, that's money back in the business.</span></div>
+    <div class="belief tint-peach"><span class="belief-n">#3</span><p>Decide when a human steps in.</p><span class="belief-sub">Before launch. Not after the first angry customer.</span></div>
+    <div class="belief tint-lilac"><span class="belief-n">#4</span><p>Let the experts be the judge.</p><span class="belief-sub">The people who know the work best should decide if the AI is good enough.</span></div>
   </div>
 </section>
 
@@ -192,7 +231,7 @@
 <section class="block reveal">
   <div class="block-head">
     <div>
-      <span class="kicker">05 · Writing</span>
+      <span class="kicker">06 · Writing</span>
       <h2>Notes from the trenches</h2>
     </div>
     <a class="more" href="{{ "posts/" | relURL }}">All posts →</a>
@@ -209,7 +248,7 @@
     <a class="note note--more" href="{{ $linkedin }}" target="_blank" rel="noopener">
       <time>Most days</time>
       <h3>Shorter takes live on LinkedIn</h3>
-      <p>I post there more often, for ~24K founders and PMs. Agents, evals, AI product strategy and the occasional founder story.</p>
+      <p>I post there more often, for ~24K founders and product people. AI, startups and lessons learned the hard way.</p>
       <span class="note-go" aria-hidden="true">↗</span>
     </a>
   </div>
@@ -218,14 +257,14 @@
 
 {{/* ================= SAY HI ================= */}}
 <section class="sayhi reveal">
-  <p class="sayhi-scribble" aria-hidden="true">no forms, no funnels, just DMs</p>
-  <h2>Let's talk agents, evals or startups.</h2>
-  <p>I reply on LinkedIn fastest. I'm also around on GitHub, X and plain old email.</p>
+  <p class="sayhi-scribble" aria-hidden="true">the door's always open</p>
+  <h2>Let's talk AI, startups or your next event.</h2>
+  <p>LinkedIn is the fastest way to reach me. Email works too: <strong>iitb.shivam@gmail.com</strong></p>
   <div class="sayhi-actions">
     <a class="btn btn-pop" href="{{ $linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn btn-plain" href="mailto:iitb.shivam@gmail.com">Email</a>
     <a class="btn btn-plain" href="{{ $github }}" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="btn btn-plain" href="https://x.com/shivamtiwariin" target="_blank" rel="noopener">X ↗</a>
-    <a class="btn btn-plain" href="mailto:iitb.shivam@gmail.com">Email</a>
   </div>
 </section>
 

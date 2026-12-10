@@ -1,0 +1,56 @@
+# Talks shown on the homepage and on /speaking/, and offered in the invite form.
+email: iitb.shivam@gmail.com
+topics:
+  - title: Why most AI projects never make it past the demo
+    emoji: "🎬"
+    color: peach
+    blurb: What really goes wrong between a shiny demo and a real launch, and the simple habits that fix it.
+    for: Founders, product teams, leadership
+
+  - title: Getting your team on board with AI
+    emoji: "🤝"
+    color: mint
+    blurb: How a team worried about being replaced by AI became the people who decide whether it's good enough.
+    for: Leaders, operations and people teams
+
+  - title: Building AI products people actually use
+    emoji: "📱"
+    color: sky
+    blurb: Real stories from Bugzy (200K+ users), Goodsy and Lenskart's face-shape frame finder.
+    for: Product managers, designers, students
+
+  - title: From college project to acquisition
+    emoji: "🚀"
+    color: lilac
+    blurb: Starting Apli.ai straight after college, growing it and selling it. The honest version.
+    for: Students and first-time founders
+
+  - title: "Workshop: from AI idea to working prototype"
+    emoji: "🛠️"
+    color: butter
+    blurb: A hands-on session on turning an AI idea into something you can try, based on what I teach at Google for Startups.
+    for: Founders, startup programs, product teams
+
+formats:
+  - Keynotes and talks
+  - Hands-on workshops
+  - Fireside chats and panels
+  - Guest lectures and classes
+
+venues:
+  - name: Google for Startups
+    role: Lead Instructor
+  - name: IIT Bombay
+    role: Visiting Faculty
+  - name: Masters' Union
+    role: Guest lectures
+  - name: Mesa School of Business
+    role: Guest lectures
+  - name: 20+ events
+    role: Across India, on AI and products
+
+bio: >-
+  Shivam Tiwari builds AI products that real people use. He leads Product & AI at The Good Bug,
+  where his team built Bugzy, a WhatsApp health coach used by 200K+ people. Before that he built
+  AI features at Lenskart and co-founded Apli.ai, which was acquired by Edulab. He is Lead
+  Instructor at Google for Startups and visiting faculty at IIT Bombay, and is based in Abu Dhabi.

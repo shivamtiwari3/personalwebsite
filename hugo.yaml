@@ -18,12 +18,12 @@ minify:
 params:
   env: production
   title: "Shivam Tiwari"
-  description: "Shivam Tiwari builds AI agents that survive contact with real users. Head of Product & AI at The Good Bug, founder of Apli.ai (acquired), Google for Startups instructor."
+  description: "Shivam Tiwari builds AI that real people actually use. Head of Product & AI at The Good Bug, founder of Apli.ai (acquired), Google for Startups instructor and speaker."
   keywords:
     - Shivam Tiwari
     - AI Product Manager
+    - AI speaker
     - Agentic AI
-    - LLM
     - Product Management
     - Abu Dhabi
     - Lenskart
@@ -66,7 +66,7 @@ params:
   profileMode:
     enabled: true
     title: "Shivam Tiwari"
-    subtitle: "Head of Product & AI · Building agentic AI for consumer health · Ex-Lenskart · Founder @ Apli (acquired) · Google AI Instructor"
+    subtitle: "I build AI that real people actually use."
     imageUrl: "/images/profile.png"
     imageWidth: 180
     imageHeight: 180
@@ -119,15 +119,10 @@ menu:
       name: Writing
       url: /posts/
       weight: 30
-    - identifier: research
+    - identifier: speaking
       name: Speaking
-      url: /research/
+      url: /speaking/
       weight: 40
-    # The long résumé lives on LinkedIn on purpose. /experience/ is a short "career speedrun".
-    - identifier: resume
-      name: Résumé
-      url: https://www.linkedin.com/in/shivamtiwariin/
-      weight: 50
 
 markup:
   goldmark:

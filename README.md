@@ -16,7 +16,10 @@ few hand-drawn touches. Light mode is the default; the dark mode toggle is in th
 The site is deliberately light on résumé. The long version lives on LinkedIn; code lives on
 GitHub. The homepage is meant to be fun to poke at:
 
-- **ShivamBot**: a tiny, 100% scripted chat "agent". Edit its questions and answers in
+- **Invite me to speak**: a homepage section and a form on `/speaking/` that writes a
+  ready-to-send invitation email (opens the visitor's email app, with Gmail and copy
+  fallbacks). Nothing is stored or sent by the site itself.
+- **ShivamBot**: a tiny, 100% scripted chatbot. Edit its questions and answers in
   `data/bot.yaml`. Typed questions are matched on each intent's `keywords`.
 - **Draggable stickers** around the photo, and confetti when you click the photo.
 - **Live "Fresh off GitHub" tile**: the visitor's browser fetches your latest public,
@@ -65,7 +68,8 @@ size, change `imageWidth` / `imageHeight` under `profileMode` in `hugo.yaml`.
 | About                         | `content/about.md`                     |
 | Career speedrun page          | `content/experience.md`                |
 | Projects page                 | `content/projects.md`                  |
-| Speaking, teaching & OSS      | `content/research.md`                  |
+| Speaking page                 | `content/speaking.md`                  |
+| Talk topics, venues, bio, invite email | `data/speaking.yaml`          |
 | Blog posts                    | `content/posts/*.md`                   |
 | Styles                        | `assets/css/extended/custom.css`       |
 | Interactions (chat, stickers…) | `assets/js/site.js`                   |
@@ -79,8 +83,9 @@ hugo new content posts/my-new-post.md
 Edit `date`, `title`, `summary` and `tags` in the front matter, then write in Markdown.
 The post appears automatically at `/posts/` and in the homepage "Writing" section.
 
-Markdown pages can use two shortcodes: `{{< projects set="shipped" >}}` (or `set="lab"`)
-renders project cards, and `{{< speedrun >}}` renders the career timeline. Raw HTML is
+Markdown pages can use these shortcodes: `{{< projects set="shipped" >}}` (or `set="lab"`)
+renders project cards, `{{< speedrun >}}` the career timeline, and `{{< talks >}}`,
+`{{< venues >}}`, `{{< invite-form >}}` and `{{< speaker-kit >}}` the speaking blocks. Raw HTML is
 allowed in Markdown, so `<p class="lede">` and `<div class="callout">` work too. Add
 `wide: true` to a page's front matter to give it the wider layout used by /projects/.
 

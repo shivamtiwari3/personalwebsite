@@ -64,11 +64,11 @@
     function update() {
       t.textContent = fmt.format(new Date());
       var h = hourInAD(), msg;
-      if (h >= 0 && h < 6) msg = "Probably asleep. Or debugging. Hard to tell.";
-      else if (h < 10) msg = "Probably planning the day's roadmap.";
-      else if (h < 18) msg = "Probably shipping something.";
-      else if (h < 22) msg = "Probably tinkering in the weekend lab.";
-      else msg = "Probably reading eval results in bed.";
+      if (h >= 0 && h < 6) msg = "Probably asleep. Or fixing a bug. Hard to tell.";
+      else if (h < 10) msg = "Probably planning the day.";
+      else if (h < 18) msg = "Probably building something.";
+      else if (h < 22) msg = "Probably tinkering on a side project.";
+      else msg = "Probably reading about AI in bed.";
       if (s) s.textContent = msg;
     }
     update();
@@ -102,12 +102,12 @@
     var p = $("#polaroid"), cap = $("#polaroid-caption");
     if (!p) return;
     var lines = [
-      "me, probably talking about evals",
+      "me, probably talking about AI again",
       "ok, that tickles",
       "you found the confetti button",
       "still more fun than a résumé",
       "fine. one more.",
-      "you should see my eval dashboards",
+      "you should see me on stage",
     ];
     var n = 0;
     p.addEventListener("click", function (e) {
@@ -216,7 +216,7 @@
       if (Object.keys(asked).length === intents.length) {
         setTimeout(function () {
           var n = intents.length;
-          bubble("bot", "That's my whole eval set. " + n + " for " + n + ", no hallucinations. 🎉 You're officially an expert on me now.");
+          bubble("bot", "That's everything I know. " + n + " out of " + n + ", nothing made up. 🎉 You're officially an expert on me now.");
           var r = $("#chat").getBoundingClientRect();
           confetti(r.left + r.width / 2, r.top + r.height / 3, { count: 26 });
         }, 2000);
@@ -336,6 +336,102 @@
         confetti(window.innerWidth / 2, window.innerHeight / 3, { count: 40, bits: ["🎉", "🥳", "✨", "🪩", "🤖"] });
       }
     });
+  })();
+
+  /* ---------- Copy buttons: data-copy="text" or data-copy-target="#id" ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      ok ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+  function flash(btn, msg) {
+    var old = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", old);
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = old; }, 1800);
+  }
+  $$("[data-copy], [data-copy-target]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      var target = btn.getAttribute("data-copy-target");
+      if (target && $(target)) text = $(target).textContent.trim().replace(/\s+/g, " ");
+      copyText(text || "").then(function () { flash(btn, "Copied ✓"); }, function () { flash(btn, "Press Ctrl+C to copy"); });
+    });
+  });
+
+  /* ---------- Speaking invitation: builds a ready-to-send email ---------- */
+  (function invite() {
+    var form = $("#invite-form");
+    if (!form) return;
+    var to = form.getAttribute("data-to");
+    var status = $("#invite-status"), gmail = $("#invite-gmail"), copyBtn = $("#invite-copy");
+
+    function val(name) { var el = form.elements[name]; return el ? (el.value || "").trim() : ""; }
+
+    function compose() {
+      var event = val("event") || "my event";
+      var lines = [
+        "Hi Shivam,",
+        "",
+        "I'd love to invite you to speak at " + event + ".",
+        "",
+      ];
+      [["Date", "date"], ["Where", "where"], ["Audience", "audience"]].forEach(function (f) {
+        if (val(f[1])) lines.push(f[0] + ": " + val(f[1]));
+      });
+      lines.push("Topic: " + (val("topic") || "Open to your suggestion"));
+      if (val("notes")) lines.push("", val("notes"));
+      lines.push("", "Best,", val("name"));
+      if (val("email")) lines.push(val("email"));
+      return { subject: "Speaking invitation: " + event, body: lines.join("\n") };
+    }
+
+    function links(m) {
+      return {
+        mailto: "mailto:" + to + "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body),
+        gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
+          "&su=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body),
+      };
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var m = compose(), l = links(m);
+      if (gmail) gmail.href = l.gmail;
+      if (status) {
+        status.hidden = false;
+        status.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      }
+      window.location.href = l.mailto;
+      var r = form.getBoundingClientRect();
+      confetti(r.left + r.width / 2, r.bottom - 60, { count: 16, bits: ["🎤", "✨", "🎉", "📬"] });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        if (!form.reportValidity()) return;
+        var m = compose();
+        copyText("To: " + to + "\nSubject: " + m.subject + "\n\n" + m.body)
+          .then(function () { flash(copyBtn, "Copied ✓ Paste it into an email"); },
+                function () { flash(copyBtn, "Couldn't copy, sorry"); });
+      });
+    }
   })();
 
   /* ---------- Hello, fellow source-viewer ---------- */

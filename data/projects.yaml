@@ -5,129 +5,128 @@
 shipped:
   - name: Bugzy
     emoji: "🦠"
-    kind: WhatsApp AI gut-health coach
+    kind: A health coach that lives in WhatsApp
     where: The Good Bug
     stat: "200K+"
-    stat_label: users in 6 months
+    stat_label: people in its first 6 months
     color: mint
     blurb: >-
-      An agentic health coach that lives on WhatsApp, with RAG, multi-turn memory and
-      hallucination guardrails. The hard part: memory on a channel with no sessions, so
-      "is it better now?" on Thursday still means Monday's bloating. Solved with a
-      summarise-and-tag memory layer and a 200+ scenario eval set.
+      People chat with Bugzy about their gut health, right inside WhatsApp. The tricky part was
+      memory: WhatsApp has no "sessions", so if someone asks "is it better now?" on Thursday,
+      Bugzy has to know they meant Monday's bloating. Tested on 200+ real conversations before launch.
 
   - name: Goodsy
     emoji: "🛟"
-    kind: Agentic customer support
+    kind: An AI customer support assistant
     where: The Good Bug
     stat: "65%"
-    stat_label: of 24K monthly tickets, no human needed
+    stat_label: of customer questions answered on its own
     color: sky
     blurb: >-
-      A multi-step agent with tool-use, memory and human-in-the-loop escalation. It processes
-      refunds, edits orders and changes subscriptions. Tiered autonomy: small refunds it just
-      does, bigger ones wait for a human to say yes.
+      Goodsy can issue refunds, change orders and update subscriptions by itself. Small refunds
+      it simply handles; bigger ones wait for a person to approve. That balance is why it can
+      take on so many of the 24,000 requests that arrive each month.
 
   - name: Face Shape AI
     emoji: "👓"
-    kind: Eyewear recommendation engine
+    kind: Finds glasses that suit your face
     where: Lenskart
     stat: "2.5x"
-    stat_label: conversion, 3% → 7.5%
+    stat_label: more shoppers bought (3% → 7.5%)
     color: peach
     blurb: >-
-      GPT-4 plus face-shape detection and prompt chaining, tested on 500+ cases before launch.
-      Lifted conversion from 3% to 7.5% in three months.
+      It looks at your face shape and suggests frames that suit you. We tested it on 500+ cases
+      before launch, and within three months it more than doubled the share of shoppers who bought.
 
   - name: Apli.ai
     emoji: "🎓"
-    kind: NLP job matching, co-founded
+    kind: Matched students with jobs, co-founded
     where: Acquired by Edulab
     stat: "1,200+"
     stat_label: institutions, then acquired
     color: lilac
     blurb: >-
-      A job-matching engine built as a ranking problem with A/B tested scoring. Grew to
-      1,200+ institutions, 6.5L+ candidates and 400+ companies in 18 months, then Edulab
-      bought it.
+      My first startup. It matched students with the right jobs and got better with every hire.
+      It grew to 1,200+ institutions, 6.5L+ candidates and 400+ companies in 18 months, then
+      Edulab bought it.
 
 lab:
   - name: keyway
     emoji: "🔑"
-    tag: Agent tooling
+    tag: AI tools
     color: butter
     url: https://github.com/shivamtiwari3/keyway
-    blurb: Bring your own model to Claude Desktop. A local bring-your-own-key gateway.
+    blurb: Lets you use any AI model inside the Claude desktop app, with your own account.
 
   - name: stopbias
     emoji: "⏱️"
     tag: Voice AI
     color: peach
     url: https://github.com/shivamtiwari3/stopbias
-    blurb: How fast does a voice agent stop talking when you interrupt it? Measuring stop latency over real phone networks.
+    blurb: How quickly does an AI phone assistant stop talking when you interrupt it? I measured it on real phone calls.
 
   - name: Expand
     emoji: "🗺️"
-    tag: UAE civic
+    tag: UAE maps
     color: mint
     url: https://github.com/shivamtiwari3/Expand
     blurb: Shows what UAE neighbourhoods are missing, and where to build next.
 
   - name: webengage-mcp
     emoji: "🔌"
-    tag: MCP server
+    tag: AI tools
     color: sky
     url: https://github.com/shivamtiwari3/webengage-mcp
-    blurb: Talk to WebEngage in plain English from Claude, Cursor and friends.
+    blurb: Ask a marketing tool questions in plain English, straight from your AI assistant.
 
   - name: Sanad
     emoji: "🏥"
-    tag: Health data
+    tag: Health
     color: lilac
     url: https://github.com/shivamtiwari3/Sanad
-    blurb: Dubai clinical capacity gaps and demand forecasts. A concept prototype.
+    blurb: Where does Dubai need more clinics? An early prototype that maps the gaps.
 
   - name: claude-skills
     emoji: "🧰"
-    tag: Agent tooling
+    tag: AI tools
     color: butter
     url: https://github.com/shivamtiwari3/claude-skills
-    blurb: The Claude Code skills I use for my everyday workflows.
+    blurb: Little shortcuts that teach my AI assistant how I like to work.
 
   - name: CallHome
     emoji: "📞"
     tag: Voice AI
     color: peach
-    blurb: Daily AI calls in Hindi to elderly parents of NRI families, with a WhatsApp summary for the kids.
+    blurb: A friendly AI that calls elderly parents in Hindi every day, then sends their kids abroad a WhatsApp update.
 
   - name: community-pulse
     emoji: "📍"
-    tag: UAE civic
+    tag: UAE maps
     color: mint
     url: https://github.com/shivamtiwari3/community-pulse
-    blurb: Finds UAE neighbourhoods that are short on key amenities, using OpenStreetMap data.
+    blurb: Finds UAE neighbourhoods that are short on everyday essentials, using open map data.
 
   - name: Mimic
     emoji: "🖥️"
-    tag: Desktop agent
+    tag: Mac app
     color: sky
-    blurb: A macOS agent that watches how you work and automates the repetitive bits. Thesis — the fix belongs at the OS level.
+    blurb: A Mac assistant that watches how you work and takes over the boring, repetitive bits.
 
   - name: Sparq
     emoji: "✨"
-    tag: Kids AI
+    tag: Kids
     color: lilac
-    blurb: A safe AI companion for kids, with a parent app and a school app, built to COPPA, FERPA and UK Children's Code standards.
+    blurb: A safe AI buddy for kids, with an app for parents and one for schools, built to strict child-safety rules.
 
   - name: hobbycloud
     emoji: "☁️"
-    tag: Product spec
+    tag: Product plan
     color: butter
     url: https://github.com/shivamtiwari3/hobbycloud
-    blurb: A product spec, written in the open, for a cloud that hosts small internal apps.
+    blurb: A plan, written in public, for an easy home for the small apps teams build.
 
   - name: Nexhumans
     emoji: "🤝"
     tag: Consulting
     color: paper
-    blurb: An AI-native post-purchase ops agency for Indian D2C brands, priced on outcomes.
+    blurb: Helps online brands in India handle orders, returns and customer care with AI. They pay for results, not hours.

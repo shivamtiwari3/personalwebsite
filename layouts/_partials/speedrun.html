@@ -1,6 +1,6 @@
 {{- /* Career speedrun timeline from data/career.yaml. Context: dict "compact" bool */ -}}
 <ol class="speedrun{{ if .compact }} speedrun--compact{{ end }}">
-  {{- range site.Data.career }}
+  {{- range hugo.Data.career }}
   <li>
     <span class="speedrun-year">{{ .year }}</span>
     <div class="speedrun-body">

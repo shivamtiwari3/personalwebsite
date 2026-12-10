@@ -1,0 +1,18 @@
+{{- /* Bio and headshot for event organisers. Usage: {{< speaker-kit >}} */ -}}
+{{- $sp := hugo.Data.speaking }}
+{{- $photo := resources.Get "images/profile.png" }}
+<div class="kit">
+  {{- with $photo }}
+  <img class="kit-photo" src="{{ .RelPermalink }}" alt="Headshot of Shivam Tiwari" width="120" height="120" loading="lazy" />
+  {{- end }}
+  <div class="kit-body">
+    <p class="kit-label">Short bio, ready to paste</p>
+    <p class="kit-bio" id="bio-text">{{ $sp.bio }}</p>
+    <div class="kit-actions">
+      <button class="btn btn-plain btn-sm" type="button" data-copy-target="#bio-text">Copy bio</button>
+      {{- with $photo }}
+      <a class="btn btn-plain btn-sm" href="{{ .RelPermalink }}" download="shivam-tiwari-headshot.png">Download headshot</a>
+      {{- end }}
+    </div>
+  </div>
+</div>

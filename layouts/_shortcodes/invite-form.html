@@ -1,0 +1,52 @@
+{{- /* Speaking invitation form. Builds a ready-to-send email; nothing is stored or sent by the site.
+       Usage: {{< invite-form >}} */ -}}
+{{- $sp := hugo.Data.speaking }}
+{{- $to := $sp.email }}
+<form class="invite" id="invite-form" data-to="{{ $to }}" autocomplete="on">
+  <div class="invite-head">
+    <p class="invite-title">🎤 Speaking invitation</p>
+    <p class="invite-sub">Fill in what you know. I'll turn it into a short email you can send in one click.</p>
+  </div>
+  <div class="invite-grid">
+    <label><span class="lbl">Your name <em>*</em></span>
+      <input name="name" type="text" required autocomplete="name" placeholder="e.g. Priya Sharma" />
+    </label>
+    <label><span class="lbl">Your email <em>*</em></span>
+      <input name="email" type="email" required autocomplete="email" placeholder="so I can reply" />
+    </label>
+    <label class="span-2"><span class="lbl">Event or organisation <em>*</em></span>
+      <input name="event" type="text" required placeholder="e.g. Startup Week Dubai, or IIM Ahmedabad" />
+    </label>
+    <label><span class="lbl">Date</span>
+      <input name="date" type="text" placeholder="e.g. 15 March, or flexible" />
+    </label>
+    <label><span class="lbl">Where</span>
+      <input name="where" type="text" placeholder="City, or online" />
+    </label>
+    <label class="span-2"><span class="lbl">Who's in the audience?</span>
+      <input name="audience" type="text" placeholder="e.g. 200 founders, MBA students, our product team" />
+    </label>
+    <label class="span-2"><span class="lbl">Topic</span>
+      <select name="topic">
+        <option value="">Not sure yet, help me choose</option>
+        {{- range $sp.topics }}
+        <option>{{ .title }}</option>
+        {{- end }}
+        <option value="Something else (see my note below)">Something else</option>
+      </select>
+    </label>
+    <label class="span-2"><span class="lbl">Anything else?</span>
+      <textarea name="notes" rows="3" placeholder="Format, length, budget, or anything I should know"></textarea>
+    </label>
+  </div>
+  <div class="invite-actions">
+    <button class="btn btn-pop" type="submit">Open my email with this invitation <span aria-hidden="true">→</span></button>
+    <button class="btn btn-plain" type="button" id="invite-copy">Copy invitation</button>
+  </div>
+  <div class="invite-status" id="invite-status" role="status" hidden>
+    <p><strong>Your email app should now be open with the invitation ready to send.</strong></p>
+    <p>Nothing opened? <a id="invite-gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Send it with Gmail ↗</a>, or use “Copy invitation” and paste it into any email to <strong>{{ $to }}</strong>.</p>
+  </div>
+  <p class="invite-fine">Prefer to write it yourself? Email <strong>{{ $to }}</strong>
+    <button class="linkish" type="button" data-copy="{{ $to }}">Copy address</button></p>
+</form>
