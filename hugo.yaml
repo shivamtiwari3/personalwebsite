@@ -18,7 +18,7 @@ minify:
 params:
   env: production
   title: "Shivam Tiwari"
-  description: "AI Product leader shipping agentic AI and conversational systems at consumer scale. Ex-Lenskart, Founder of Apli.ai (acquired)."
+  description: "Shivam Tiwari builds AI agents that survive contact with real users. Head of Product & AI at The Good Bug, founder of Apli.ai (acquired), Google for Startups instructor."
   keywords:
     - Shivam Tiwari
     - AI Product Manager
@@ -31,7 +31,7 @@ params:
   author: "Shivam Tiwari"
 
   DateFormat: "January 2, 2006"
-  defaultTheme: dark
+  defaultTheme: light
   disableThemeToggle: false
 
   ShowReadingTime: true
@@ -57,7 +57,7 @@ params:
     favicon32x32: "images/favicon-32x32.png"
     apple_touch_icon: "images/favicon-180x180.png"
     safari_pinned_tab: "images/favicon.svg"
-    theme_color: "#0a0a0d"
+    theme_color: "#faf6ee"
 
   # Site-wide social share image (og:image / twitter:image)
   images:
@@ -100,7 +100,7 @@ params:
     icon: ""
     iconHeight: 35
     signature: "images/signature.png"
-    signatureHeight: 44
+    signatureHeight: 40
 
   editPost:
     disabled: true
@@ -111,22 +111,28 @@ menu:
       name: About
       url: /about/
       weight: 10
-    - identifier: experience
-      name: Experience
-      url: /experience/
-      weight: 20
     - identifier: projects
       name: Projects
       url: /projects/
-      weight: 30
-    - identifier: research
-      name: Research & Speaking
-      url: /research/
-      weight: 40
+      weight: 20
     - identifier: writing
       name: Writing
       url: /posts/
+      weight: 30
+    - identifier: research
+      name: Speaking
+      url: /research/
+      weight: 40
+    # The long résumé lives on LinkedIn on purpose. /experience/ is a short "career speedrun".
+    - identifier: resume
+      name: Résumé
+      url: https://www.linkedin.com/in/shivamtiwariin/
       weight: 50
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
 
 outputs:
   home:

@@ -1,17 +1,16 @@
 {{- if not (.Param "hideFooter") }}
 <footer class="footer">
-    {{- if not site.Params.footer.hideCopyright }}
-        {{- if site.Copyright }}
-        <span>{{ site.Copyright | markdownify }}</span>
-        {{- else }}
-        <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a></span>
-        {{- end }}
-    {{- end }}
-
-    {{- with site.Params.footer.text }}
-        {{- if not site.Params.footer.hideCopyright }}{{ print " · " }}{{ end }}
-        {{ . | markdownify }}
-    {{- end }}
+    <div class="footer-inner">
+        <span class="footer-sig">&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a> · made in Abu Dhabi</span>
+        <span class="footer-links">
+            <a href="https://www.linkedin.com/in/shivamtiwariin/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/shivamtiwari3" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://x.com/shivamtiwariin" target="_blank" rel="noopener">X</a>
+            <a href="https://scholar.google.com/citations?user=b-OtBPkAAAAJ" target="_blank" rel="noopener">Scholar</a>
+            <a href="{{ "index.xml" | absLangURL }}">RSS</a>
+        </span>
+    </div>
+    <p class="footer-egg">Built with Hugo. Source on <a href="https://github.com/shivamtiwari3/personalwebsite" target="_blank" rel="noopener">GitHub</a>. Psst: ↑ ↑ ↓ ↓ ← → ← → B A</p>
 </footer>
 {{- end }}
 

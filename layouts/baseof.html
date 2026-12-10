@@ -16,12 +16,13 @@
     {{- partial "head.html" . }}
 </head>
 
+{{- $wide := cond (.Params.wide | default false) " wide" "" }}
 {{- if .IsHome }}
 <body class="list home" id="top">
 {{- else if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
-<body class="list" id="top">
+<body class="list{{ $wide }}" id="top">
 {{- else }}
-<body id="top">
+<body class="{{ trim $wide " " }}" id="top">
 {{- end }}
     {{ partialCached "header.html" . .Page -}}
     <main class="main">

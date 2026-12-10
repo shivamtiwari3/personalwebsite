@@ -1,36 +1,38 @@
 ---
 title: "About"
 url: /about/
+description: "The person behind the agents."
 hidemeta: true
 ShowToc: false
+ShowBreadCrumbs: false
 ---
 
-I am an AI Product leader with 7 years shipping agentic AI, conversational AI and NLP systems at consumer scale. Right now I lead Product and AI at **The Good Bug**, a Series B consumer health company, where I took the AI and Product org from 0 to 1.
+<p class="lede">Hi, I'm Shivam 👋 I build AI products that real people use, and I spend most of my time on the unglamorous parts that decide whether they survive: evals, memory, cost, and knowing when the AI should hand over to a human.</p>
 
-My career started as a founder. I co-founded **Apli.ai**, which grew to 1,200+ institutions and 6.5L+ candidates before being acquired by Edulab. From there I went to **Lenskart**, where I shipped a GPT-4 powered eyewear recommendation engine and the Face Shape AI that lifted conversion 2.5x. That work taught me that the hardest part of AI shipping is rarely the model. It is deciding where the model should stop and a human should start.
+Right now I lead Product & AI at **The Good Bug**, a Series B consumer health company, from Abu Dhabi. I took the AI and Product org there from zero to a team of ten, and we shipped **Bugzy** (a WhatsApp gut-health coach with 200K+ users) and **Goodsy** (an agent that resolves 65% of support tickets on its own).
 
-## How I think about AI products
+## How I got here
 
-The demo is easy now. The production version is a different sport, and the gap between the two is where most agent projects die.
+I graduated as a mechanical engineer in 2019 and promptly did something else: I co-founded **Apli.ai**, an NLP job-matching platform that grew to 1,200+ institutions and 6.5L+ candidates before Edulab acquired it.
 
-- **Evals are infrastructure, not a chore.** Faithfulness and relevancy harnesses gate every model swap. If you have not been running them before the change, you are guessing.
-- **Model choice is a margin decision.** Cost per resolution sits in the same spreadsheet as latency and headcount saved. Quality parity at lower cost is a product win.
-- **Design the autonomy boundary first.** Decide where the AI stops and a human starts before launch, not after the first angry customer.
-- **Domain experts own quality.** The team closest to the problem makes the best eval authors. Give them ownership, not a threat.
+Then came **Lenskart**, where I shipped a GPT-4 eyewear recommender with face-shape detection that took conversion from 3% to 7.5%. That's where I learned the lesson I keep relearning: the hardest part of shipping AI is rarely the model. It's deciding where the model should stop and a human should start.
 
-## What I do day to day
+Want the year-by-year? Here's the [career speedrun](/experience/). Want every bullet point? That lives on [LinkedIn](https://www.linkedin.com/in/shivamtiwariin/).
 
-Full stack AI ownership: model selection, retrieval and memory architecture, eval pipelines, inference cost, and the P&L behind all of it. I have run migrations across GPT-4o, Llama 3.2 and Mistral, and I build the teams and roadmaps that ship them.
+## What I believe
 
-## Beyond the day job
+- **Evals are infrastructure, not a chore.** If you weren't running them before the model swap, you're guessing.
+- **Model choice is a margin decision.** Cost per resolution belongs in the same spreadsheet as latency and headcount saved.
+- **Design the autonomy boundary first.** Decide where the AI stops before launch, not after the first angry customer.
+- **Domain experts own quality.** The people closest to the problem make the best eval authors. Give them ownership, not a threat. ([Here's that story.](/posts/nutritionists-should-own-evals/))
 
-- Lead Instructor at **Google for Startups**, teaching AI product and prototyping to early-stage founders across India.
-- Visiting Faculty and speaker at **IIT Bombay**, **Mesa School of Business**, **Masters' Union** and 20+ events on Gen AI and Product.
-- Open source contributor with merged PRs in repos like Ollama, LangChain, SWE-Agent, Deno and Jaeger.
-- Writing about agentic AI, evals and AI product strategy for ~24K LinkedIn followers, mostly D2C founders and PMs.
+## Off the clock
 
-## Currently
+- **Teaching.** Lead Instructor at Google for Startups, visiting faculty at IIT Bombay, and guest sessions at Masters' Union, Mesa School of Business and 20+ events.
+- **Open source.** Merged PRs in Ollama, LangChain, Deno, Ruff, Biome, Jaeger, SWE-agent and friends.
+- **The weekend lab.** Small tools on [GitHub](https://github.com/shivamtiwari3): a bring-your-own-model gateway for Claude Desktop, voice-agent latency experiments, and maps of what UAE neighbourhoods are missing.
+- **Writing.** Notes on agentic AI and evals, here and on LinkedIn for ~24K founders and PMs.
 
-Based in Abu Dhabi. Building AI products, consulting through **Nexhumans**, and tinkering on side projects like an AI voice companion for elderly parents and a macOS workflow agent.
-
-The fastest way to reach me is [LinkedIn](https://www.linkedin.com/in/shivamtiwariin/), or email at [iitb.shivam@gmail.com](mailto:iitb.shivam@gmail.com).
+<div class="callout">
+<p><strong>Say hi.</strong> I'm happy to talk agents, evals, AI product strategy or founder stuff. <a href="https://www.linkedin.com/in/shivamtiwariin/">LinkedIn</a> is fastest, or email <a href="mailto:iitb.shivam@gmail.com">iitb.shivam@gmail.com</a>.</p>
+</div>

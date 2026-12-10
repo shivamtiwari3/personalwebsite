@@ -1,0 +1,7 @@
+{{- /* Usage: {{< projects set="shipped" >}} or {{< projects set="lab" >}} */ -}}
+{{- $set := .Get "set" | default "shipped" }}
+<div class="pgrid pgrid--{{ $set }}">
+  {{- range index site.Data.projects $set }}
+  {{- partial "project-card.html" (dict "p" . "variant" $set) }}
+  {{- end }}
+</div>

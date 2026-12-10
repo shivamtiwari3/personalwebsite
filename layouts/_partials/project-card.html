@@ -1,0 +1,28 @@
+{{- /* A single project card. Context: dict "p" (project map) "variant" ("lab" or "shipped") */ -}}
+{{- $p := .p }}
+{{- $class := printf "pcard pcard--%s tint-%s" .variant ($p.color | default "paper") }}
+{{- if $p.url }}
+<a class="{{ $class }}" href="{{ $p.url }}"{{ if hasPrefix $p.url "http" }} target="_blank" rel="noopener"{{ end }}>
+{{- else }}
+<div class="{{ $class }}">
+{{- end }}
+  <div class="pcard-top">
+    <span class="pcard-emoji" aria-hidden="true">{{ $p.emoji }}</span>
+    <span class="pcard-tag">{{ $p.tag | default $p.where }}</span>
+  </div>
+  <h3 class="pcard-name">{{ $p.name }}</h3>
+  {{- with $p.kind }}<p class="pcard-kind">{{ . }}</p>{{ end }}
+  {{- with $p.stat }}
+  <p class="pcard-stat"><strong>{{ . }}</strong> <span>{{ $p.stat_label }}</span></p>
+  {{- end }}
+  <p class="pcard-blurb">{{ $p.blurb }}</p>
+  {{- if $p.url }}
+  <span class="pcard-go">{{ if hasPrefix $p.url "https://github.com" }}View on GitHub{{ else }}Read more{{ end }} <span aria-hidden="true">↗</span></span>
+  {{- else if eq .variant "lab" }}
+  <span class="pcard-go pcard-go--soon">private build · ask me</span>
+  {{- end }}
+{{- if $p.url }}
+</a>
+{{- else }}
+</div>
+{{- end }}

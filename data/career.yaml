@@ -1,0 +1,20 @@
+# The "career speedrun". Shown on the homepage and on /experience/.
+# The long version with every bullet point lives on LinkedIn.
+- year: "2019"
+  title: Graduated as a mechanical engineer
+  note: Then did not become a mechanical engineer.
+- year: "2019"
+  title: Co-founded Apli.ai
+  note: NLP job matching. 1,200+ institutions, 6.5L+ candidates. IIT Startups Accelerator, Cohort 8.
+- year: "2022"
+  title: Apli.ai got acquired
+  note: Edulab bought it. First exit, many lessons.
+- year: "2023"
+  title: Lenskart
+  note: Lead PM at John Jacobs reporting to the CEO, then Senior AI-PM. Face Shape AI took conversion from 3% to 7.5%.
+- year: "2025"
+  title: Head of Product & AI, The Good Bug
+  note: Built the AI and Product org from zero. Shipped Bugzy and Goodsy.
+- year: "Now"
+  title: Also teaching, open-sourcing and tinkering
+  note: Google for Startups, IIT Bombay, PRs to Ollama and LangChain, and a weekend lab on GitHub.

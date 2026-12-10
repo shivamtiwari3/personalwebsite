@@ -1,6 +1,8 @@
 ---
-title: "Research, Speaking & Teaching"
+title: "Speaking, teaching & open source"
 url: /research/
+description: "Where I teach, talk, and send pull requests."
+ShowBreadCrumbs: false
 hidemeta: true
 ShowToc: false
 ---
@@ -10,7 +12,7 @@ ShowToc: false
 I write about agentic AI systems, LLM evaluation and AI product strategy, mostly for an audience of D2C founders and product managers. My work focuses on the gap between an agent demo and a production system: memory design, evaluation methodology, inference cost and where autonomy should stop.
 
 - [Reading notes and essays on the blog](/posts/)
-- [Google Scholar](https://scholar.google.com/citations?user=SHIVAM_SCHOLAR_ID)
+- [Google Scholar](https://scholar.google.com/citations?user=b-OtBPkAAAAJ)
 
 Selected themes:
 

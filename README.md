@@ -9,9 +9,20 @@
 > the live site renders unstyled on the custom domain.
 
 A personal website built with [Hugo](https://gohugo.io/) and the
-[PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme, in the spirit of
-[pulkitverma.net](https://pulkitverma.net/) and
-[lilianweng.github.io](https://lilianweng.github.io/).
+[PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme, heavily restyled into a
+playful "paper and ink" look: warm paper background, hard ink outlines, pastel tiles and a
+few hand-drawn touches. Light mode is the default; the dark mode toggle is in the header.
+
+The site is deliberately light on résumé. The long version lives on LinkedIn; code lives on
+GitHub. The homepage is meant to be fun to poke at:
+
+- **ShivamBot**: a tiny, 100% scripted chat "agent". Edit its questions and answers in
+  `data/bot.yaml`. Typed questions are matched on each intent's `keywords`.
+- **Draggable stickers** around the photo, and confetti when you click the photo.
+- **Live "Fresh off GitHub" tile**: the visitor's browser fetches your latest public,
+  non-fork repos from the GitHub API (cached for 30 minutes, with a static fallback).
+- **Abu Dhabi clock** with a status line that changes with the time of day.
+- **Konami code** (↑ ↑ ↓ ↓ ← → ← → B A) turns on party mode.
 
 ## Requirements
 
@@ -45,14 +56,19 @@ size, change `imageWidth` / `imageHeight` under `profileMode` in `hugo.yaml`.
 
 ## Editing content
 
-| Page              | File                        |
-| ----------------- | --------------------------- |
-| Home (hero)       | `hugo.yaml` (`profileMode`) |
-| About             | `content/about.md`          |
-| Experience        | `content/experience.md`     |
-| Projects          | `content/projects.md`       |
-| Research & Speaking | `content/research.md`     |
-| Blog posts        | `content/posts/*.md`        |
+| What                          | File                                   |
+| ----------------------------- | -------------------------------------- |
+| Homepage layout and copy      | `layouts/index.html`                   |
+| ShivamBot questions & answers | `data/bot.yaml`                        |
+| Project cards (home + /projects/) | `data/projects.yaml`               |
+| Career speedrun (home + /experience/) | `data/career.yaml`             |
+| About                         | `content/about.md`                     |
+| Career speedrun page          | `content/experience.md`                |
+| Projects page                 | `content/projects.md`                  |
+| Speaking, teaching & OSS      | `content/research.md`                  |
+| Blog posts                    | `content/posts/*.md`                   |
+| Styles                        | `assets/css/extended/custom.css`       |
+| Interactions (chat, stickers…) | `assets/js/site.js`                   |
 
 Add a new blog post:
 
@@ -61,14 +77,19 @@ hugo new content posts/my-new-post.md
 ```
 
 Edit `date`, `title`, `summary` and `tags` in the front matter, then write in Markdown.
-The post appears automatically at `/posts/` (linked from the "Writing" menu item).
+The post appears automatically at `/posts/` and in the homepage "Writing" section.
+
+Markdown pages can use two shortcodes: `{{< projects set="shipped" >}}` (or `set="lab"`)
+renders project cards, and `{{< speedrun >}}` renders the career timeline. Raw HTML is
+allowed in Markdown, so `<p class="lede">` and `<div class="callout">` work too. Add
+`wide: true` to a page's front matter to give it the wider layout used by /projects/.
 
 ## Before you publish — check these
 
 1. **`baseURL`** in `hugo.yaml` and **`static/CNAME`** — both should read
    `www.shivamtiwari.si`. They must agree, or the deployed site breaks.
-2. **Social links** under `params.socialIcons` — including the Google Scholar URL,
-   which still has a placeholder `SHIVAM_SCHOLAR_ID` (also in `content/research.md`).
+2. **Social links** under `params.socialIcons`, and the hardcoded LinkedIn, GitHub, X and
+   email links in `layouts/index.html`, `layouts/_partials/footer.html` and `data/bot.yaml`.
 3. **Photo** — replace `assets/images/profile.png` (see above).
 
 ## Deploying (free options)

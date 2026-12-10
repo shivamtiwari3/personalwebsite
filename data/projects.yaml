@@ -1,0 +1,133 @@
+# Projects shown on the homepage and on /projects/.
+# color: one of mint, sky, lilac, peach, butter, paper
+# url: optional. Cards without a url render as non-clickable.
+
+shipped:
+  - name: Bugzy
+    emoji: "🦠"
+    kind: WhatsApp AI gut-health coach
+    where: The Good Bug
+    stat: "200K+"
+    stat_label: users in 6 months
+    color: mint
+    blurb: >-
+      An agentic health coach that lives on WhatsApp, with RAG, multi-turn memory and
+      hallucination guardrails. The hard part: memory on a channel with no sessions, so
+      "is it better now?" on Thursday still means Monday's bloating. Solved with a
+      summarise-and-tag memory layer and a 200+ scenario eval set.
+
+  - name: Goodsy
+    emoji: "🛟"
+    kind: Agentic customer support
+    where: The Good Bug
+    stat: "65%"
+    stat_label: of 24K monthly tickets, no human needed
+    color: sky
+    blurb: >-
+      A multi-step agent with tool-use, memory and human-in-the-loop escalation. It processes
+      refunds, edits orders and changes subscriptions. Tiered autonomy: small refunds it just
+      does, bigger ones wait for a human to say yes.
+
+  - name: Face Shape AI
+    emoji: "👓"
+    kind: Eyewear recommendation engine
+    where: Lenskart
+    stat: "2.5x"
+    stat_label: conversion, 3% → 7.5%
+    color: peach
+    blurb: >-
+      GPT-4 plus face-shape detection and prompt chaining, tested on 500+ cases before launch.
+      Lifted conversion from 3% to 7.5% in three months.
+
+  - name: Apli.ai
+    emoji: "🎓"
+    kind: NLP job matching, co-founded
+    where: Acquired by Edulab
+    stat: "1,200+"
+    stat_label: institutions, then acquired
+    color: lilac
+    blurb: >-
+      A job-matching engine built as a ranking problem with A/B tested scoring. Grew to
+      1,200+ institutions, 6.5L+ candidates and 400+ companies in 18 months, then Edulab
+      bought it.
+
+lab:
+  - name: keyway
+    emoji: "🔑"
+    tag: Agent tooling
+    color: butter
+    url: https://github.com/shivamtiwari3/keyway
+    blurb: Bring your own model to Claude Desktop. A local bring-your-own-key gateway.
+
+  - name: stopbias
+    emoji: "⏱️"
+    tag: Voice AI
+    color: peach
+    url: https://github.com/shivamtiwari3/stopbias
+    blurb: How fast does a voice agent stop talking when you interrupt it? Measuring stop latency over real phone networks.
+
+  - name: Expand
+    emoji: "🗺️"
+    tag: UAE civic
+    color: mint
+    url: https://github.com/shivamtiwari3/Expand
+    blurb: Shows what UAE neighbourhoods are missing, and where to build next.
+
+  - name: webengage-mcp
+    emoji: "🔌"
+    tag: MCP server
+    color: sky
+    url: https://github.com/shivamtiwari3/webengage-mcp
+    blurb: Talk to WebEngage in plain English from Claude, Cursor and friends.
+
+  - name: Sanad
+    emoji: "🏥"
+    tag: Health data
+    color: lilac
+    url: https://github.com/shivamtiwari3/Sanad
+    blurb: Dubai clinical capacity gaps and demand forecasts. A concept prototype.
+
+  - name: claude-skills
+    emoji: "🧰"
+    tag: Agent tooling
+    color: butter
+    url: https://github.com/shivamtiwari3/claude-skills
+    blurb: The Claude Code skills I use for my everyday workflows.
+
+  - name: CallHome
+    emoji: "📞"
+    tag: Voice AI
+    color: peach
+    blurb: Daily AI calls in Hindi to elderly parents of NRI families, with a WhatsApp summary for the kids.
+
+  - name: community-pulse
+    emoji: "📍"
+    tag: UAE civic
+    color: mint
+    url: https://github.com/shivamtiwari3/community-pulse
+    blurb: Finds UAE neighbourhoods that are short on key amenities, using OpenStreetMap data.
+
+  - name: Mimic
+    emoji: "🖥️"
+    tag: Desktop agent
+    color: sky
+    blurb: A macOS agent that watches how you work and automates the repetitive bits. Thesis — the fix belongs at the OS level.
+
+  - name: Sparq
+    emoji: "✨"
+    tag: Kids AI
+    color: lilac
+    blurb: A safe AI companion for kids, with a parent app and a school app, built to COPPA, FERPA and UK Children's Code standards.
+
+  - name: hobbycloud
+    emoji: "☁️"
+    tag: Product spec
+    color: butter
+    url: https://github.com/shivamtiwari3/hobbycloud
+    blurb: A product spec, written in the open, for a cloud that hosts small internal apps.
+
+  - name: Nexhumans
+    emoji: "🤝"
+    tag: Consulting
+    color: paper
+    blurb: An AI-native post-purchase ops agency for Indian D2C brands, priced on outcomes.
