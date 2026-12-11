@@ -1,0 +1,26 @@
+# Hello, humans and robots. Everything on this site is public, and you're welcome to read it.
+# A short guide for AI tools: {{ "llms.txt" | absURL }}
+# The whole site as plain text: {{ "llms-full.txt" | absURL }}
+
+User-agent: *
+Allow: /
+
+# AI search engines and assistants are explicitly welcome too.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: meta-externalagent
+User-agent: MistralAI-User
+User-agent: CCBot
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}

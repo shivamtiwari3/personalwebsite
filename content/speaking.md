@@ -2,7 +2,7 @@
 title: "Speaking & teaching"
 url: /speaking/
 aliases: ["/research/"]
-description: "Talks, workshops and guest lectures on AI, products and startups."
+description: "Talks, workshops and guest lectures on building AI people actually use, startups and teams. Invite me to your event."
 hidemeta: true
 ShowToc: false
 ShowBreadCrumbs: false

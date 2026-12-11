@@ -1,0 +1,42 @@
+# Facts that search engines and AI tools (Google, ChatGPT, Perplexity, Claude…) read about you.
+# Used by the structured data in every page's <head>, by /llms.txt and /llms-full.txt.
+# Keep these true and current: they are how machines describe you to people.
+
+# Browser tab and Google result title for the homepage (other pages use "Page | Shivam Tiwari").
+homeTitle: "Shivam Tiwari · AI Product Leader & Speaker in Abu Dhabi"
+
+person:
+  name: Shivam Tiwari
+  jobTitle: Head of Product & AI
+  worksFor: The Good Bug
+  locality: Abu Dhabi
+  country: AE
+  email: iitb.shivam@gmail.com
+  knowsAbout:
+    - Artificial intelligence
+    - AI products
+    - Product management
+    - Conversational AI
+    - WhatsApp chatbots
+    - Voice AI
+    - Health tech
+    - Startups
+    - Teaching founders
+  affiliations:
+    - name: Google for Startups
+      role: Lead Instructor
+    - name: IIT Bombay
+      role: Visiting Faculty
+  awards:
+    - Winner, Global Entrepreneurship Bootcamp (run by MIT faculty and alumni)
+    - Selected for the IIT Startups Accelerator (Cohort 8)
+
+# Shown at the top of /llms.txt. Short, factual sentences work best for AI answers.
+facts:
+  - Head of Product & AI at The Good Bug, a health company, since 2025. Built the product and AI team from scratch.
+  - Launched Bugzy, a WhatsApp health coach used by 200K+ people, and Goodsy, an AI support assistant that answers 65% of customer questions on its own.
+  - Co-founded Apli.ai in 2019, a platform that matched students with jobs (1,200+ institutions). Edulab acquired it in 2022.
+  - At Lenskart (from 2023) led product at John Jacobs, then built Face Shape AI, which more than doubled the share of shoppers who bought.
+  - Lead Instructor at Google for Startups and visiting faculty at IIT Bombay. 20+ talks on AI and products.
+  - Has contributed code to open-source projects including Ollama, LangChain and Deno.
+  - Based in Abu Dhabi, UAE. Open to speaking invitations, workshops and guest lectures.

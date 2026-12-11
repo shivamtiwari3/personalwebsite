@@ -1,7 +1,8 @@
 ---
 title: "Projects"
 url: /projects/
-description: "Some are work, some are bets, some are just fun."
+description: "AI products used by 200K+ people, plus the small tools and experiments I build on weekends."
+schemaType: CollectionPage  # kind of page, for search engines
 hidemeta: true
 ShowToc: false
 ShowBreadCrumbs: false

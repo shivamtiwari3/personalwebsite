@@ -4,6 +4,8 @@ title: "Shivam Tiwari"
 theme: "PaperMod"
 
 enableRobotsTXT: true
+# Real "last updated" dates (from git history) for the sitemap and structured data.
+enableGitInfo: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
@@ -134,6 +136,36 @@ outputs:
     - HTML
     - RSS
     - JSON
+    - llms
+    - llmsfull
+  page:
+    - HTML
+    - markdown
+  section:
+    - HTML
+    - RSS
+    - markdown
+
+# Files for AI tools (see layouts/home.llms.txt, home.llmsfull.txt, page.markdown.md).
+#   /llms.txt       short guide to the site, following llmstxt.org
+#   /llms-full.txt  every page and post as plain Markdown, in one file
+#   /<page>/index.md  a clean Markdown copy of each page and post
+outputFormats:
+  llms:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  llmsfull:
+    mediaType: text/plain
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
+  markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    rel: alternate
 
 pagination:
   pagerSize: 10

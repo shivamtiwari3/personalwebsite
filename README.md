@@ -89,6 +89,27 @@ renders project cards, `{{< speedrun >}}` the career timeline, and `{{< talks >}
 allowed in Markdown, so `<p class="lede">` and `<div class="callout">` work too. Add
 `wide: true` to a page's front matter to give it the wider layout used by /projects/.
 
+## Search engines and AI tools (SEO and GEO)
+
+The site builds extra files so Google, Bing and AI assistants (ChatGPT, Perplexity, Claude,
+Gemini) can read it easily and describe you correctly. They are all generated from the same
+data as the pages, so they update themselves.
+
+| URL | What it is | Template |
+| --- | --- | --- |
+| `/llms.txt` | Short guide to the site for AI tools ([llmstxt.org](https://llmstxt.org)) | `layouts/home.llms.txt` |
+| `/llms-full.txt` | Every page and post as plain Markdown, in one file | `layouts/home.llmsfull.txt` |
+| `/<page>/index.md` | A clean Markdown copy of each page and post | `layouts/_partials/llm/page.md` |
+| `/robots.txt` | Lets every crawler in, AI ones included, and points to the sitemap | `layouts/robots.txt` |
+| `/sitemap.xml` | All pages, with "last updated" dates from git | built in |
+| JSON-LD in each page | Says who you are (Person), your role, employer, topics and profiles | `layouts/_partials/templates/schema_json.html` |
+
+The facts they use (job title, employer, city, topics, awards, the "key facts" list and the
+homepage title) live in **`data/seo.yaml`**. Update it when your role changes. Each page's
+`description` in its front matter is used for Google snippets and shown under the page title,
+so keep it clear. `layouts/_partials/head.html` is a copy of the theme's file with one change:
+the homepage title comes from `data/seo.yaml`.
+
 ## Before you publish — check these
 
 1. **`baseURL`** in `hugo.yaml` and **`static/CNAME`** — both should read

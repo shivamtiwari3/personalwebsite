@@ -1,7 +1,8 @@
 ---
 title: "The story so far"
 url: /experience/
-description: "The short version. The long version lives on LinkedIn."
+description: "From mechanical engineering to selling a startup to leading Product & AI at The Good Bug. The long version lives on LinkedIn."
+schemaType: ProfilePage  # kind of page, for search engines
 hidemeta: true
 ShowToc: false
 ShowBreadCrumbs: false

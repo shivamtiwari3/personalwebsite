@@ -1,0 +1,45 @@
+{{- /* /llms.txt: a short, link-rich guide to this site for AI tools, following https://llmstxt.org.
+       Built from data/seo.yaml, data/speaking.yaml and the site's pages, so it stays in sync. */ -}}
+{{- $seo := hugo.Data.seo -}}
+{{- $sp := hugo.Data.speaking -}}
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ $sp.bio }}
+
+Key facts:
+
+{{ range $seo.facts }}- {{ . }}
+{{ end }}
+Talks Shivam gives (keynotes, workshops, fireside chats, guest lectures):
+
+{{ range $sp.topics }}- {{ .title }}: {{ .blurb }}
+{{ end }}
+Contact: {{ $sp.email }}. Speaking invitations: {{ "speaking/#invite" | absURL }}
+
+## Pages
+
+{{ range slice "about" "experience" "projects" "speaking" "posts" -}}
+{{ with site.GetPage . -}}
+- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ else }}{{ .Permalink }}{{ end }}): {{ .Description }}
+{{ end -}}
+{{ end }}
+## Writing
+
+{{ range (site.GetPage "posts").RegularPages -}}
+- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ end }}): {{ .Summary | plainify }}
+{{ end }}
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/shivamtiwariin/): full work history and shorter posts
+- [GitHub](https://github.com/shivamtiwari3): code, open-source contributions and weekend projects
+- [X](https://x.com/shivamtiwariin): short updates
+- [Google Scholar](https://scholar.google.com/citations?user=b-OtBPkAAAAJ): research
+
+## Optional
+
+- [Everything in one file]({{ "llms-full.txt" | absURL }}): every page and post above as plain Markdown
+- [Website]({{ site.Home.Permalink }}): the full, interactive site
+- [Sitemap]({{ "sitemap.xml" | absURL }})
+- [RSS feed]({{ "index.xml" | absURL }})

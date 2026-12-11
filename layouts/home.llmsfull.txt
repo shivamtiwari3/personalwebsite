@@ -1,0 +1,21 @@
+{{- /* /llms-full.txt: the whole site as plain Markdown in one file, for AI tools. */ -}}
+# {{ site.Title }}: the full site
+
+> {{ site.Params.description }}
+
+This file holds every page and post on {{ site.Home.Permalink }} as plain Markdown. A shorter guide is at {{ "llms.txt" | absURL }}.
+
+{{ range slice "about" "experience" "projects" "speaking" -}}
+{{ with site.GetPage . -}}
+---
+
+{{ partial "llm/page.md" . }}
+
+{{ end -}}
+{{ end -}}
+{{ range (site.GetPage "posts").RegularPages -}}
+---
+
+{{ partial "llm/page.md" . }}
+
+{{ end -}}

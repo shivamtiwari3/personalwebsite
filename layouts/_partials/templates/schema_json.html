@@ -1,0 +1,106 @@
+{{- /* Structured data (JSON-LD) that tells search engines and AI tools who this site is about.
+       Replaces the theme's version, which called the site an Organization and every page a blog post.
+       Facts come from data/seo.yaml and data/speaking.yaml. Check it at https://search.google.com/test/rich-results */ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $me := hugo.Data.seo.person -}}
+{{- $personID := printf "%s#person" $home -}}
+{{- $websiteID := printf "%s#website" $home -}}
+
+{{- $sameAs := slice -}}
+{{- range site.Params.socialIcons }}{{ if not (hasPrefix .url "mailto:") }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end -}}
+{{- $affiliations := slice -}}
+{{- range $me.affiliations }}{{ $affiliations = $affiliations | append (dict "@type" "Organization" "name" .name) }}{{ end -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personID
+  "name" $me.name
+  "url" $home
+  "image" (resources.Get "images/profile.png").Permalink
+  "description" hugo.Data.speaking.bio
+  "jobTitle" $me.jobTitle
+  "worksFor" (dict "@type" "Organization" "name" $me.worksFor)
+  "affiliation" $affiliations
+  "address" (dict "@type" "PostalAddress" "addressLocality" $me.locality "addressCountry" $me.country)
+  "email" (printf "mailto:%s" $me.email)
+  "knowsAbout" $me.knowsAbout
+  "award" $me.awards
+  "sameAs" $sameAs
+-}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteID
+  "url" $home
+  "name" site.Title
+  "description" site.Params.description
+  "inLanguage" "en"
+  "author" (dict "@id" $personID)
+  "publisher" (dict "@id" $personID)
+-}}
+
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+  {{- $graph = slice $website (dict
+      "@type" "ProfilePage"
+      "@id" (printf "%s#webpage" $home)
+      "url" $home
+      "name" (hugo.Data.seo.homeTitle | default site.Title)
+      "description" site.Params.description
+      "isPartOf" (dict "@id" $websiteID)
+      "mainEntity" (dict "@id" $personID)
+      "inLanguage" "en"
+      "dateModified" .Lastmod) $person -}}
+
+{{- else if or .IsPage .IsSection -}}
+  {{- /* Breadcrumbs: Home > section > page */ -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome }}{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) }}{{ end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}
+
+  {{- $desc := .Description | default .Summary | plainify | htmlUnescape -}}
+  {{- $isPost := and .IsPage (eq .Section "posts") -}}
+  {{- $type := .Params.schemaType | default (cond .IsSection "CollectionPage" "WebPage") -}}
+  {{- $pageID := printf "%s#webpage" .Permalink -}}
+  {{- $page := dict
+      "@type" $type
+      "@id" $pageID
+      "url" .Permalink
+      "name" .Title
+      "description" $desc
+      "isPartOf" (dict "@id" $websiteID)
+      "inLanguage" "en"
+      "breadcrumb" (dict "@type" "BreadcrumbList" "itemListElement" $crumbs)
+  -}}
+  {{- with .Lastmod }}{{ if not .IsZero }}{{ $page = merge $page (dict "dateModified" .) }}{{ end }}{{ end -}}
+  {{- if eq $type "ProfilePage" -}}
+    {{- $page = merge $page (dict "mainEntity" (dict "@id" $personID)) -}}
+  {{- else -}}
+    {{- $page = merge $page (dict "about" (dict "@id" $personID) "author" (dict "@id" $personID)) -}}
+  {{- end -}}
+  {{- $graph = slice $page $person -}}
+
+  {{- if $isPost -}}
+    {{- $graph = $graph | append (dict
+        "@type" "BlogPosting"
+        "@id" (printf "%s#article" .Permalink)
+        "headline" .Title
+        "description" $desc
+        "url" .Permalink
+        "mainEntityOfPage" (dict "@id" $pageID)
+        "isPartOf" (dict "@id" $websiteID)
+        "author" (dict "@type" "Person" "@id" $personID "name" $me.name "url" $home)
+        "publisher" (dict "@id" $personID)
+        "image" ("images/og.png" | absURL)
+        "keywords" (.Params.tags | default slice)
+        "wordCount" .WordCount
+        "inLanguage" "en"
+        "datePublished" .PublishDate
+        "dateModified" .Lastmod) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}

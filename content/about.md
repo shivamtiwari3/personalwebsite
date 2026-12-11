@@ -1,7 +1,8 @@
 ---
 title: "About"
 url: /about/
-description: "The person behind the projects."
+description: "Who I am: an AI product leader in Abu Dhabi who sold a startup, teaches founders at Google for Startups, and builds things on weekends."
+schemaType: ProfilePage  # kind of page, for search engines
 hidemeta: true
 ShowToc: false
 ShowBreadCrumbs: false

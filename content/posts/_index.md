@@ -1,4 +1,4 @@
 ---
 title: "Writing"
-description: "Notes from the trenches of shipping AI agents. Shorter takes live on LinkedIn."
+description: "What I've learned building AI products that real people use. Shorter takes live on LinkedIn."
 ---
